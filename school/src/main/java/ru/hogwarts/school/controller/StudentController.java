@@ -7,6 +7,8 @@ import org.springframework.web.bind.annotation.*;
 import ru.hogwarts.school.model.Student;
 import ru.hogwarts.school.service.StudentService;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/student")
 public class StudentController {
@@ -43,6 +45,11 @@ public class StudentController {
     public ResponseEntity<Void> deleteStudent (@PathVariable Long id){
         studentService.deleteStudent(id);
         return ResponseEntity.ok().build();
+    }
+
+    @GetMapping("/age/{age}")
+    public List<Student> findAllStudentByAge (@PathVariable int age){
+        return studentService.findAllStudentByAge(age);
     }
 
 }

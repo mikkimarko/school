@@ -8,6 +8,7 @@ import ru.hogwarts.school.model.Student;
 import ru.hogwarts.school.service.FacultyService;
 import ru.hogwarts.school.service.FacultyServiceImpl;
 import ru.hogwarts.school.service.StudentService;
+import java.util.List;
 
 @RestController
 @RequestMapping("/faculty")
@@ -47,4 +48,8 @@ public class FacultyController {
         return ResponseEntity.ok().build();
     }
 
+    @GetMapping("/colour/{colour}")
+public List<Faculty> findAllFacultyByColour(@PathVariable String colour){
+        return facultyService.findAllFacultyByColour(colour);
+    }
 }

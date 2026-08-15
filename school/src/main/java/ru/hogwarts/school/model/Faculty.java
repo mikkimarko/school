@@ -1,15 +1,19 @@
 package ru.hogwarts.school.model;
 
-public class Faculty {
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
 
-    private long id;
+@Entity
+public class Faculty {
+    @Id
+    @GeneratedValue
+    private Long id;
+
     private String name;
     private String colour;
 
-    public Faculty(String name, long id, String colour) {
-        this.name = name;
-        this.id = id;
-        this.colour = colour;
+    public Faculty() {
     }
 
     public String getColour() {

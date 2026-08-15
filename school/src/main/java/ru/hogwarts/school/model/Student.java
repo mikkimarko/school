@@ -1,15 +1,20 @@
 package ru.hogwarts.school.model;
 
-public class Student {
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
 
-    private long id;
+
+@Entity
+public class Student {
+    @Id
+    @GeneratedValue
+    private Long id;
+
     private String name;
     private int age;
 
-    public Student(int age, long id, String name) {
-        this.age = age;
-        this.id = id;
-        this.name = name;
+    public Student() {
     }
 
     public int getAge() {

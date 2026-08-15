@@ -1,6 +1,7 @@
 package ru.hogwarts.school.service;
 
 import ru.hogwarts.school.model.Student;
+import java.util.List;
 
 public interface StudentService {
 
@@ -8,5 +9,6 @@ public interface StudentService {
     Student findStudent (long id);
     Student editStudent (long id, Student student);
     void deleteStudent (long id);
+    List<Student> findAllStudentByAge(int age);
 
 }
