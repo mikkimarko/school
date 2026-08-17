@@ -1,5 +1,6 @@
 package ru.hogwarts.school.controller;
 
+import jakarta.websocket.server.PathParam;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -8,6 +9,8 @@ import ru.hogwarts.school.model.Student;
 import ru.hogwarts.school.service.FacultyService;
 import ru.hogwarts.school.service.FacultyServiceImpl;
 import ru.hogwarts.school.service.StudentService;
+
+import java.util.Collection;
 import java.util.List;
 
 @RestController
@@ -48,8 +51,20 @@ public class FacultyController {
         return ResponseEntity.ok().build();
     }
 
-    @GetMapping("/colour/{colour}")
-public List<Faculty> findAllFacultyByColour(@PathVariable String colour){
-        return facultyService.findAllFacultyByColour(colour);
+    @GetMapping
+public List<Faculty> findAllFaculty(@RequestParam(required = false) String colour,
+                                    @RequestParam (required = false) String name) {
+        if(name != null){
+            return facultyService.findFacultyByNameIgnoreCase(name);
+        }
+        if (colour != null){
+            return facultyService.findFacultyByColourIgnoreCase(colour);
+        }
+        return facultyService.findAllFaculty();
+    }
+
+    @GetMapping("{id}/students")
+    public Collection<Student> getStudents(@PathVariable Long id){
+        return facultyService.findById(id).getStudents();
     }
 }

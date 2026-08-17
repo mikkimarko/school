@@ -44,4 +44,14 @@ public class StudentServiceImpl implements StudentService {
     public List<Student> findAllStudentByAge(int age){
        return studentRepository.findAllStudentByAge(age);
     }
+public List<Student> findAllStudents(){
+        return studentRepository.findAll();
+}
+   public List<Student> findByAgeBetween(int min, int max){
+        return studentRepository.findByAgeBetween(min, max);
+    }
+
+    public Student findById (Long id){
+        return studentRepository.findById(id).orElseThrow();
+    }
 }

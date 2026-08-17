@@ -39,7 +39,19 @@ public class FacultyServiceImpl implements FacultyService {
        facultyRepository.deleteById(id);
     }
 
-    public List<Faculty> findAllFacultyByColour (String colour){
-        return facultyRepository.findAllFacultyByColour(colour);
+    public List<Faculty> findFacultyByColourIgnoreCase (String colour){
+        return facultyRepository.findFacultyByColourIgnoreCase(colour);
+    }
+
+    public List<Faculty> findAllFaculty(){
+       return facultyRepository.findAll();
+    }
+
+    public List<Faculty> findFacultyByNameIgnoreCase (String name){
+       return facultyRepository.findFacultyByNameIgnoreCase(name);
+    }
+
+    public Faculty findById (Long id){
+        return facultyRepository.findById(id).orElseThrow();
     }
 }

@@ -10,5 +10,7 @@ public interface StudentService {
     Student editStudent (long id, Student student);
     void deleteStudent (long id);
     List<Student> findAllStudentByAge(int age);
-
+    List<Student> findAllStudents();
+    List<Student> findByAgeBetween(int min, int max);
+    Student findById (Long id);
 }
