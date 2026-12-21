@@ -54,4 +54,18 @@ public List<Student> findAllStudents(){
     public Student findById (Long id){
         return studentRepository.findById(id).orElseThrow();
     }
+    @Override
+    public long getStudentCount() {
+        return studentRepository.getStudentCount();
+    }
+
+    @Override
+    public Double getAverageAge() {
+        return studentRepository.getAverageAge();
+    }
+
+    @Override
+    public List<Student> getLastFiveStudents() {
+        return studentRepository.getLastFiveStudents();
+    }
 }
