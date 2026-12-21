@@ -13,4 +13,7 @@ public interface StudentService {
     List<Student> findAllStudents();
     List<Student> findByAgeBetween(int min, int max);
     Student findById (Long id);
+    long getStudentCount();
+    Double getAverageAge();
+    List<Student> getLastFiveStudents();
 }
