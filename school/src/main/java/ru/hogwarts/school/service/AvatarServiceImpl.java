@@ -6,7 +6,8 @@ package ru.hogwarts.school.service;
 import jakarta.transaction.Transactional;
 
 
-
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -31,7 +32,7 @@ import static java.nio.file.StandardOpenOption.CREATE_NEW;
 @Service
 @Transactional
 public class AvatarServiceImpl implements AvatarService {
-
+    private static final Logger logger = LoggerFactory.getLogger(AvatarServiceImpl.class);
     private final AvatarRepository avatarRepository;
     private final StudentRepository studentRepository;
 
@@ -45,6 +46,8 @@ public class AvatarServiceImpl implements AvatarService {
 
     @Override
     public void uploadAvatar(Long studentId, MultipartFile avatarFile) throws IOException{
+        logger.info("Was invoked method for upload avatar");
+        logger.debug("Uploading avatar for student with id = " + studentId);
         Student student = studentRepository.getById(studentId);
         Path filePath = Path.of(avatarsDir, student + "." + getExtensions(avatarFile.getOriginalFilename()));
         Files.createDirectories(filePath.getParent());
@@ -68,6 +71,7 @@ public class AvatarServiceImpl implements AvatarService {
     }
 
     private byte[] generateDataForDB(Path filePath) throws  IOException{
+        logger.info("Was invoked method for generate data for DB");
         try(
                 InputStream is= Files.newInputStream(filePath);
                 BufferedInputStream bis = new BufferedInputStream(is, 1024);
@@ -88,14 +92,18 @@ public class AvatarServiceImpl implements AvatarService {
     }
 
     public Avatar findAvatar(Long studentId){
+        logger.info("Was invoked method for find avatar");
+        logger.debug("Searching avatar for student with id = " + studentId);
         return avatarRepository.findByStudentId(studentId).orElse(new Avatar());
     }
 
     private String getExtensions(String fileName){
+        logger.info("Was invoked method for get extensions");
         return fileName.substring(fileName.lastIndexOf(".") + 1);
     }
     @Override
     public Page<Avatar> getAllAvatars(Pageable pageable) {
+        logger.info("Was invoked method for get all avatars");
         return avatarRepository.findAll(pageable);
     }
 }
